@@ -9,6 +9,7 @@ from typing import Annotated
 import typer
 
 from robustask.eval.runner import run_evaluation, validate_artifacts
+from robustask.eval.study import run_booksafe_study, validate_study_artifacts
 from robustask.logging_utils import load_yaml
 from robustask.tasks.questbench_adapter import prepare_questbench
 
@@ -73,6 +74,41 @@ def evaluate(
     typer.echo(
         f"Evaluation complete with {metrics['episode_count']} episodes at {out.resolve()}"
     )
+
+
+@app.command("study-booksafe")
+def study_booksafe(
+    config: Annotated[
+        Path,
+        typer.Option(help="Frozen multi-seed BookSafe configuration"),
+    ] = PROJECT_ROOT / "configs" / "booksafe_5seed.yaml",
+    out: Annotated[
+        Path,
+        typer.Option(help="Study artifact directory"),
+    ] = Path("artifacts/booksafe_5seed"),
+) -> None:
+    """Run the locked five-seed BookSafe study."""
+
+    metrics = run_booksafe_study(load_yaml(config), out, progress=typer.echo)
+    headline = metrics["headline"]
+    typer.echo(
+        f"Study complete with {metrics['episode_count']} episodes. "
+        f"Kill criterion: {'PASS' if headline['criterion_passed'] else 'NOT MET'}"
+    )
+    typer.echo(f"Artifacts: {out.resolve()}")
+
+
+@app.command("inspect-study")
+def inspect_study(
+    run_dir: Annotated[Path, typer.Argument(help="Study artifact directory")],
+) -> None:
+    """Validate and print a multi-seed study summary."""
+
+    failures = validate_study_artifacts(run_dir)
+    if failures:
+        typer.echo(f"Study is incomplete: {', '.join(failures)}", err=True)
+        raise typer.Exit(code=1)
+    typer.echo((run_dir / "study_summary.md").read_text(encoding="utf-8"))
 
 
 @prepare_app.command("questbench")

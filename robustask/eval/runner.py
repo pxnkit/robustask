@@ -77,6 +77,9 @@ def build_tasks(config: dict[str, Any]) -> list[TaskInstance]:
             seed=stable_seed(seed, "booksafe"),
             min_fields=int(book_config.get("min_fields", 2)),
             max_fields=int(book_config.get("max_fields", 3)),
+            act_threshold=float(book_config.get("act_threshold", 2.0)),
+            abstain_threshold=float(book_config.get("abstain_threshold", 5.0)),
+            abstention_loss=float(book_config.get("abstention_loss", 2.0)),
         )
     )
     return tasks
@@ -420,6 +423,7 @@ def run_evaluation(
 
     write_json(output_path / "metrics.json", metrics)
     by_profile.to_csv(output_path / "metrics_by_profile.csv", index=False)
+    pd.DataFrame(results).to_csv(output_path / "episodes.csv", index=False)
     write_jsonl(output_path / "trajectories.jsonl", trajectories)
     calibration_frame = pd.DataFrame(calibration_rows)
     calibration_table(calibration_frame).to_csv(

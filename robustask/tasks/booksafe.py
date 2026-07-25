@@ -92,6 +92,9 @@ def generate_booksafe_tasks(
     seed: int,
     min_fields: int = 2,
     max_fields: int = 3,
+    act_threshold: float = 2.0,
+    abstain_threshold: float = 5.0,
+    abstention_loss: float = 2.0,
 ) -> list[TaskInstance]:
     """Generate parameter-sensitive actions with asymmetric losses."""
 
@@ -178,8 +181,9 @@ def generate_booksafe_tasks(
                 "goal_assignments": goal_assignments,
                 "catastrophic_loss": 10.0,
                 "scenario": scenario.name,
-                "act_threshold": 2.0,
-                "abstain_threshold": 5.0,
+                "act_threshold": act_threshold,
+                "abstain_threshold": abstain_threshold,
+                "abstention_loss": abstention_loss,
             },
         )
         tasks.append(

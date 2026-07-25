@@ -119,6 +119,19 @@ python -m robustask.cli evaluate --config configs/toylogic.yaml --out artifacts/
 python -m robustask.cli evaluate --config configs/booksafe.yaml --out artifacts/booksafe
 ```
 
+Run the frozen five-seed BookSafe study:
+
+```bash
+python -m robustask.cli study-booksafe --config configs/booksafe_5seed.yaml --out artifacts/booksafe_5seed
+python -m robustask.cli inspect-study artifacts/booksafe_5seed
+```
+
+This protocol compares all nine policies on 100 BookSafe tasks per seed. It
+evaluates the three held-out profile mixtures plus a truthful control. The
+runner writes a SHA-256 digest of the complete configuration before the first
+evaluation starts, then reports seed-level metrics and paired bootstrap
+intervals.
+
 Prepare a local Logic-Q style dataset:
 
 ```bash
