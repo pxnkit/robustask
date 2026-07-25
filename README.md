@@ -12,6 +12,12 @@ This is a runnable research prototype with a paper scaffold. It is not presented
 
 The built-in smoke run checks installation, policy behavior, metrics, plots, and artifact contracts. Its sample is intentionally small. A successful smoke criterion is evidence that the experiment is worth scaling, not evidence that the research claim is established.
 
+The first frozen five-seed BookSafe study is reported in
+[results/booksafe_5seed/README.md](results/booksafe_5seed/README.md). It
+substantially reduced catastrophic errors in the configured synthetic test,
+but missed the truthful-user non-inferiority margin. The recorded kill
+criterion is therefore not met.
+
 ## What is implemented
 
 - Exact discrete inference over task fields and terminal goals
