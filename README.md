@@ -59,14 +59,12 @@ R(b) = \min_d \mathbb{E}_{h \sim b}[L(d, h)]
 For an information action $a$, RobustAsk scores a conservative decision-risk reduction
 
 ```math
-\begin{aligned}
-\operatorname{RVSI}(a) ={}&
+\mathrm{RVSI}(a) =
 \min_{\rho \in \mathcal{C}(b)}
 \mathbb{E}_{o \mid a, \rho}
-\left[R(b) - R(b^{a,o})\right] \\
-&- c_{\text{burden}}(a)
-- c_{\text{tool}}(a)
-\end{aligned}
+\left[R(b) - R(b^{a,o})\right]
+- c_{\mathrm{burden}}(a)
+- c_{\mathrm{tool}}(a)
 ```
 
 $\mathcal{C}(b)$ is a small grid drawn from the current Beta credible interval. Deterministic verification uses an exact observation model. The implementation optimizes expected decision loss rather than raw entropy reduction.
