@@ -50,24 +50,26 @@ It does not receive the simulator profile label, true field values, or oracle de
 
 ## Decision rule
 
-For belief state \(b\), the risk of stopping is
+For belief state $b$, the risk of stopping is
 
-\[
+```math
 R(b) = \min_d \mathbb{E}_{h \sim b}[L(d, h)]
-\]
+```
 
-For an information action \(a\), RobustAsk scores a conservative decision-risk reduction
+For an information action $a$, RobustAsk scores a conservative decision-risk reduction
 
-\[
-\operatorname{RVSI}(a) =
+```math
+\begin{aligned}
+\operatorname{RVSI}(a) ={}&
 \min_{\rho \in \mathcal{C}(b)}
 \mathbb{E}_{o \mid a, \rho}
-\left[R(b) - R(b^{a,o})\right]
-- c_{\text{burden}}(a)
+\left[R(b) - R(b^{a,o})\right] \\
+&- c_{\text{burden}}(a)
 - c_{\text{tool}}(a)
-\]
+\end{aligned}
+```
 
-\(\mathcal{C}(b)\) is a small grid drawn from the current Beta credible interval. Deterministic verification uses an exact observation model. The implementation optimizes expected decision loss rather than raw entropy reduction.
+$\mathcal{C}(b)$ is a small grid drawn from the current Beta credible interval. Deterministic verification uses an exact observation model. The implementation optimizes expected decision loss rather than raw entropy reduction.
 
 ## Install
 
