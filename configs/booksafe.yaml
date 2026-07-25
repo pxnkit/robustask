@@ -1,0 +1,43 @@
+seed: 13
+task_count: 180
+task_mix:
+  toylogic: 0.0
+  booksafe: 1.0
+booksafe:
+  min_fields: 2
+  max_fields: 3
+profiles:
+  - truthful
+  - unsure
+  - contradictory
+  - systematically_mistaken
+  - overconfident
+  - fatigued
+  - fatigued_overconfident
+  - unsure_systematic
+  - contradictory_fatigue
+held_out_profiles:
+  - fatigued_overconfident
+  - unsure_systematic
+  - contradictory_fatigue
+policies:
+  - act_immediately
+  - ask_all
+  - ask_once_most_uncertain
+  - entropy_gain_truthful
+  - evpi_without_reliability
+  - static_reliability_bayes
+  - oracle_reliability
+  - oracle_full_information
+  - robustask
+max_information_actions: 4
+bootstrap_samples: 1000
+controller:
+  act_threshold: 0.22
+  abstain_threshold: 1.2
+  credible_interval: 0.8
+  ask_cost: 0.06
+  rephrase_cost: 0.08
+  cross_check_cost: 0.10
+  tool_cost: 0.20
+  fatigue_kappa: 0.16

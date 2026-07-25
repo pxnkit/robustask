@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.matplotlib/
+.coverage
+.venv/
+venv/
+dist/
+build/
+artifacts/
+data/
+*.pdf
+*.zip
+.DS_Store

@@ -1,0 +1,120 @@
+seed: 13
+task_count: 100
+task_mix:
+  toylogic: 0.5
+  booksafe: 0.5
+toylogic:
+  k_missing: [1, 2, 3]
+booksafe:
+  min_fields: 2
+  max_fields: 3
+profiles:
+  - truthful
+  - systematically_mistaken
+  - fatigued
+  - fatigued_overconfident
+  - unsure_systematic
+  - contradictory_fatigue
+held_out_profiles:
+  - fatigued_overconfident
+  - unsure_systematic
+  - contradictory_fatigue
+policies:
+  - act_immediately
+  - ask_once_most_uncertain
+  - oracle_reliability
+  - oracle_full_information
+  - robustask
+max_information_actions: 4
+bootstrap_samples: 300
+controller:
+  act_threshold: 0.18
+  abstain_threshold: 1.5
+  credible_interval: 0.8
+  ask_cost: 0.06
+  rephrase_cost: 0.08
+  cross_check_cost: 0.10
+  tool_cost: 0.20
+  fatigue_kappa: 0.16
+profile_parameters:
+  truthful:
+    base_accuracy_by_field: {"*": 0.95}
+    unsure_rate: 0.02
+    contradiction_rate: 0.01
+    overconfidence_rate: 0.03
+    fatigue_start_turn: 99
+    fatigue_slope: 0.0
+    fatigue_floor: 0.90
+    burden_sensitivity: 0.8
+  unsure:
+    base_accuracy_by_field: {"*": 0.82}
+    unsure_rate: 0.38
+    contradiction_rate: 0.04
+    overconfidence_rate: 0.02
+    fatigue_start_turn: 99
+    fatigue_slope: 0.0
+    fatigue_floor: 0.70
+    burden_sensitivity: 1.2
+  contradictory:
+    base_accuracy_by_field: {"*": 0.80}
+    unsure_rate: 0.04
+    contradiction_rate: 0.52
+    overconfidence_rate: 0.18
+    fatigue_start_turn: 99
+    fatigue_slope: 0.0
+    fatigue_floor: 0.60
+    burden_sensitivity: 1.1
+  systematically_mistaken:
+    base_accuracy_by_field: {"*": 0.36}
+    unsure_rate: 0.02
+    contradiction_rate: 0.02
+    overconfidence_rate: 0.60
+    fatigue_start_turn: 99
+    fatigue_slope: 0.0
+    fatigue_floor: 0.30
+    burden_sensitivity: 1.0
+  overconfident:
+    base_accuracy_by_field: {"*": 0.64}
+    unsure_rate: 0.01
+    contradiction_rate: 0.06
+    overconfidence_rate: 0.86
+    fatigue_start_turn: 99
+    fatigue_slope: 0.0
+    fatigue_floor: 0.50
+    burden_sensitivity: 0.9
+  fatigued:
+    base_accuracy_by_field: {"*": 0.91}
+    unsure_rate: 0.04
+    contradiction_rate: 0.06
+    overconfidence_rate: 0.10
+    fatigue_start_turn: 1
+    fatigue_slope: 0.20
+    fatigue_floor: 0.38
+    burden_sensitivity: 1.7
+  fatigued_overconfident:
+    base_accuracy_by_field: {"*": 0.75}
+    unsure_rate: 0.02
+    contradiction_rate: 0.08
+    overconfidence_rate: 0.82
+    fatigue_start_turn: 1
+    fatigue_slope: 0.18
+    fatigue_floor: 0.30
+    burden_sensitivity: 1.7
+  unsure_systematic:
+    base_accuracy_by_field: {"*": 0.46}
+    unsure_rate: 0.31
+    contradiction_rate: 0.03
+    overconfidence_rate: 0.28
+    fatigue_start_turn: 99
+    fatigue_slope: 0.0
+    fatigue_floor: 0.35
+    burden_sensitivity: 1.4
+  contradictory_fatigue:
+    base_accuracy_by_field: {"*": 0.76}
+    unsure_rate: 0.06
+    contradiction_rate: 0.43
+    overconfidence_rate: 0.22
+    fatigue_start_turn: 1
+    fatigue_slope: 0.16
+    fatigue_floor: 0.34
+    burden_sensitivity: 1.8

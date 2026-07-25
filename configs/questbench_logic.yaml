@@ -1,0 +1,25 @@
+seed: 13
+task_count: 100
+adapter: questbench
+source: null
+allow_generated_fallback: true
+profiles:
+  - truthful
+  - systematically_mistaken
+  - fatigued_overconfident
+policies:
+  - act_immediately
+  - ask_once_most_uncertain
+  - evpi_without_reliability
+  - robustask
+max_information_actions: 3
+bootstrap_samples: 500
+controller:
+  act_threshold: 0.16
+  abstain_threshold: 0.70
+  credible_interval: 0.8
+  ask_cost: 0.05
+  rephrase_cost: 0.07
+  cross_check_cost: 0.09
+  tool_cost: 0.22
+  fatigue_kappa: 0.16
